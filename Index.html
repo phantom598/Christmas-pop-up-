@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas Popup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="popup">
+  <div id="confetti"></div>
+  <h1 id="christmasText">🎄 MERRY CHRISTMAS BIG DADDY! 🎄</h1>
+  <button id="closeBtn">Close</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<body>
+	<!-- Link to trigger popup -->
+	<a href="#" id="showPopupLink">Click here for a surprise 🎄</a>
+	
+	<!-- Popup div -->
+	<div id="popup">
+		<div id="confetti"></div>
+		<h1 id="christmasText">🎄 MERRY CHRISTMAS BIG DADDY! 🎄</h1>
+		<button id="closeBtn">Close</button>
+	</div>
+	
+	<script src="script.js"></script>
+</body>
+<a href="#" id="showPopupLink">Click here for a surprise 🎄</a>
+<div id="popup">
+	<div id="confetti"></div>
+	<h1 id="christmasText">🎄 MERRY CHRISTMAS BIG DADDY! 🎄</h1>
+	<button id="closeBtn">Close</button>
+</div><a href="#" id="showPopupLink">Click here for a surprise 🎄</a>
+<div id="popup">
+	<div id="confetti"></div>
+	<h1 id="christmasText">🎄 MERRY CHRISTMAS BIG DADDY! 🎄</h1>
+	<button id="closeBtn">Close</button>
+</div>
+
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial Black', sans-serif;
+  background: #111;
+  overflow: hidden;
+}
+
+#popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #ff0000 0%, #880000 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  color: #fff;
+  text-align: center;
+}
+
+#christmasText {
+  font-size: 40px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff0, 0 0 30px #f00;
+  animation: sparkle 1s infinite alternate;
+  margin-bottom: 30px;
+}
+
+@keyframes sparkle {
+  0% { text-shadow: 0 0 10px #fff, 0 0 20px #ff0, 0 0 30px #f00; transform: scale(1); }
+  50% { text-shadow: 0 0 20px #fff, 0 0 30px #ff0, 0 0 40px #f00; transform: scale(1.1); }
+  100% { text-shadow: 0 0 10px #fff, 0 0 20px #ff0, 0 0 30px #f00; transform: scale(1); }
+}
+
+#closeBtn {
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  background: #fff;
+  color: #ff0000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 10px #fff;
+}
+
+#confetti {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  
+  const popup = document.getElementById('popup');
+  const closeBtn = document.getElementById('closeBtn');
+  const confetti = document.getElementById('confetti');
+  const showLink = document.getElementById('showPopupLink');
+  
+  if (!popup || !closeBtn || !showLink || !confetti) {
+    console.error("Missing elements in HTML");
+    return;
+  }
+  
+  popup.style.display = 'none'; // hide popup by default
+  
+  // Show popup on link click
+  showLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    popup.style.display = 'flex';
+  });
+  
+  // Close popup
+  closeBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+  });
+  
+  // Confetti animation
+  function createConfetti() {
+    const conf = document.createElement('div');
+    conf.style.position = 'absolute';
+    conf.style.width = '10px';
+    conf.style.height = '10px';
+    conf.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+    conf.style.left = Math.random() * window.innerWidth + 'px';
+    conf.style.top = '0px';
+    conf.style.opacity = Math.random();
+    conf.style.borderRadius = '50%';
+    conf.style.pointerEvents = 'none';
+    confetti.appendChild(conf);
+    
+    let falling = setInterval(() => {
+      let top = parseFloat(conf.style.top);
+      top += 5 + Math.random() * 5;
+      conf.style.top = top + 'px';
+      if (top > window.innerHeight) {
+        conf.remove();
+        clearInterval(falling);
+      }
+    }, 20);
+  }
+  
+  setInterval(createConfetti, 100);
+  
+});
